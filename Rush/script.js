@@ -1,17 +1,15 @@
+// ข้อมูลคอร์ดแบดมินตันทั้งหมด 4 ล็อก
 const badmintonCourts = [
     { id: "Court 1", status: "available" },
     { id: "Court 2", status: "occupied" },
     { id: "Court 3", status: "available" },
-    { id: "Court 4", status: "available" },
-    { id: "Court 5", status: "occupied" },
-    { id: "Court 6", status: "available" },
-    { id: "Court 7", status: "available" },
-    { id: "Court 8", status: "occupied" }
+    { id: "Court 4", status: "available" }
 ];
 
 let currentLang = "th";
 let selectedCourtId = null;
 
+// อ้างอิง Element จากไฟล์ HTML
 const parkingGrid = document.getElementById("parkingGrid");
 const availableCounter = document.getElementById("availableCounter");
 const selectedSlotInput = document.getElementById("selectedSlotInput");
@@ -21,6 +19,7 @@ const langToggle = document.getElementById("langToggle");
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
 
+// ฟังก์ชันสร้างและอัปเดตผังคอร์ดแบดมินตัน
 function renderCourts() {
     parkingGrid.innerHTML = "";
 
@@ -56,6 +55,7 @@ function renderCourts() {
     });
 }
 
+// ฟังก์ชันแปลสถานะใต้ชื่อคอร์ด
 function getStatusLabel(status, isSelected) {
     if (status === "occupied") {
         return currentLang === "th" ? "จองแล้ว" : "Booked";
@@ -66,6 +66,7 @@ function getStatusLabel(status, isSelected) {
     return currentLang === "th" ? "ว่าง" : "Available";
 }
 
+// จัดการเมื่อกดปุ่มยืนยันการจอง
 reservationForm.addEventListener("submit", (e) => {
     e.preventDefault();
 
@@ -109,6 +110,7 @@ reservationForm.addEventListener("submit", (e) => {
     renderCourts();
 });
 
+// ปุ่มสลับภาษา ไทย / อังกฤษ
 langToggle.addEventListener("click", () => {
     currentLang = currentLang === "th" ? "en" : "th";
     document.documentElement.lang = currentLang;
@@ -124,8 +126,10 @@ langToggle.addEventListener("click", () => {
     renderCourts();
 });
 
+// ปุ่มเปิด-ปิดเมนูบนมือถือ
 menuToggle.addEventListener("click", () => {
     navLinks.classList.toggle("active");
 });
 
+// เริ่มต้นแสดงผังคอร์ดทันทีที่โหลดหน้าเว็บ
 renderCourts();
