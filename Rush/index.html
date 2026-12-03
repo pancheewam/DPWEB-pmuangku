@@ -44,7 +44,7 @@
         <div class="container">
             <div class="section-header">
                 <h2 data-th="ผังสนามแบดมินตันและระบบจองออนไลน์" data-en="Badminton Court Map & Online Booking">ผังสนามแบดมินตันและระบบจองออนไลน์</h2>
-                <p data-th="คลิกเลือกคอร์ดสีเขียวที่ว่างอยู่ แล้วกรอกข้อมูลเพื่อยืนยันการจอง" data-en="Click on an available green court and fill in your details to confirm.">คลิกเลือกคอร์ดสีเขียวที่ว่างอยู่ แล้วกรอกข้อมูลเพื่อยืนยันการจอง</p>
+                <p data-th="คลิกเลือกคอร์ดสีเขียวที่ว่างอยู่ แล้วกรอกข้อมูลเพื่อยืนยันการจอง (ทั้งหมด 4 คอร์ด)" data-en="Click on an available green court and fill in your details to confirm (4 Courts Total).">คลิกเลือกคอร์ดสีเขียวที่ว่างอยู่ แล้วกรอกข้อมูลเพื่อยืนยันการจอง (ทั้งหมด 4 คอร์ด)</p>
             </div>
 
             <div class="booking-layout">
@@ -60,11 +60,10 @@
                     </div>
 
                     <div id="parkingGrid" class="slots-grid">
-
+                        <!-- JavaScript จะสร้างคอร์ดทั้ง 4 ช่องตรงนี้ -->
                     </div>
                 </div>
 
-        
                 <div class="booking-form-box">
                     <h3 data-th="แบบฟอร์มยืนยันการจอง" data-en="Reservation Details">แบบฟอร์มยืนยันการจอง</h3>
                     <form id="reservationForm">
@@ -96,13 +95,11 @@
                         <button type="submit" class="btn-primary full-width" data-th="ยืนยันการจองคอร์ด" data-en="Confirm Reservation">ยืนยันการจองคอร์ด</button>
                     </form>
 
-           
                     <div id="ticketResult" class="ticket hidden"></div>
                 </div>
             </div>
         </div>
     </section>
-
 
     <section id="rules" class="section">
         <div class="container">
@@ -127,7 +124,6 @@
             </div>
         </div>
     </section>
-
 
     <footer class="footer">
         <div class="container">
