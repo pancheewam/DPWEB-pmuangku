@@ -1,3 +1,4 @@
+/* 1. ตั้งค่าพื้นฐานของหน้าเว็บทั้งหมด */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -5,17 +6,16 @@
 }
 
 html {
-    scroll-behavior: smooth; /* เลื่อนหน้าเว็บแบบนุ่มนวลเวลากดเมนู */
+    scroll-behavior: smooth;
 }
 
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #f8fafc; /* สีพื้นหลังเทาอมฟ้าอ่อนๆ */
-    color: #0f172a;            /* สีตัวอักษรหลัก */
+    background-color: #f8fafc;
+    color: #0f172a;
     line-height: 1.6;
 }
 
-/* กล่องจัดกึ่งกลางหน้าจอ */
 .container {
     width: 90%;
     max-width: 1140px;
@@ -45,7 +45,6 @@ body {
     color: #0f172a;
 }
 
-/* เปลี่ยนสีเลข 42 ให้เป็นสีเขียวกีฬาแบดมินตัน */
 .logo strong {
     color: #16a34a;
 }
@@ -96,7 +95,6 @@ body {
     font-size: 0.95rem;
 }
 
-/* ปุ่มหลักสีเขียวคอร์ดแบดฯ */
 .btn-primary {
     background-color: #16a34a;
     color: #ffffff;
@@ -107,7 +105,6 @@ body {
     transform: translateY(-1px);
 }
 
-/* ปุ่มรองขอบสีเขียว */
 .btn-secondary {
     background-color: transparent;
     color: #16a34a;
@@ -180,7 +177,7 @@ body {
 }
 
 .bg-alt {
-    background-color: #f0fdf4; /* พื้นหลังสีเขียวพาสเทลอ่อนๆ */
+    background-color: #f0fdf4;
 }
 
 .section-header {
@@ -249,16 +246,16 @@ body {
 .dot.selected { background-color: #2563eb; }
 .dot.occupied { background-color: #ef4444; }
 
-/* ตารางคอร์ดแบดมินตัน 4 คอลัมน์ */
+/* ตารางคอร์ดแบดมินตัน 4 ช่องเรียง 1 แถว */
 .slots-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 1rem;
 }
 
-/* ดีไซน์กล่องคอร์ดให้เป็นทรงผืนผ้า + มีเส้นขาวคาดกลางเหมือนตาข่าย */
+/* ดีไซน์กล่องคอร์ดให้เป็นทรงผืนผ้าแนวตั้ง + มีเส้นขาวคาดกลางเหมือนตาข่าย */
 .slot {
-    padding: 1.85rem 0.5rem;
+    padding: 3rem 0.5rem;
     border-radius: 6px;
     text-align: center;
     font-weight: 700;
@@ -279,10 +276,10 @@ body {
     display: block;
     font-weight: 500;
     font-size: 0.78rem;
-    margin-top: 8px;
+    margin-top: 10px;
 }
 
-/* สถานะ: คอร์ดว่าง (สีเขียวพื้นสนาม) */
+/* สถานะ: คอร์ดว่าง */
 .slot.available {
     background-color: #dcfce7;
     color: #166534;
@@ -293,14 +290,14 @@ body {
     transform: scale(1.04);
 }
 
-/* สถานะ: กำลังเลือก (สีน้ำเงิน) */
+/* สถานะ: กำลังเลือก */
 .slot.selected {
     background-color: #2563eb;
     color: #ffffff;
     border-color: #1d4ed8;
 }
 
-/* สถานะ: จองแล้ว (สีแดง) */
+/* สถานะ: จองแล้ว */
 .slot.occupied {
     background-color: #fee2e2;
     color: #991b1b;
@@ -411,7 +408,7 @@ body {
         display: flex;
     }
 
-    /* บนมือถือให้แสดงแถวละ 2 คอร์ด เพื่อให้กดง่ายขึ้น */
+    /* บนมือถือแบ่งเป็น 2 แถว แถวละ 2 คอร์ด */
     .slots-grid {
         grid-template-columns: repeat(2, 1fr);
     }
