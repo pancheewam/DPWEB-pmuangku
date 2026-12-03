@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniCourt - ระบบจองคอร์ดแบดมินตันในมหาวิทยาลัย | University Badminton Booking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="#home" class="logo">
+                <span>UniCourt <strong>42</strong></span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#home" data-th="หน้าแรก" data-en="Home">หน้าแรก</a>
+                <a href="#booking" data-th="จองคอร์ดแบดฯ" data-en="Book a Court">จองคอร์ดแบดฯ</a>
+                <a href="#rules" data-th="กฎระเบียบและข้อมูล" data-en="Rules & Info">กฎระเบียบและข้อมูล</a>
+
+                <div class="nav-controls">
+                    <button id="langToggle" class="btn-outline" title="Switch Language">EN / TH</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container hero-box">
+            <span class="badge" data-th="โรงยิมเนเซียมกลางมหาวิทยาลัย" data-en="Main Campus Gymnasium">โรงยิมเนเซียมกลางมหาวิทยาลัย</span>
+            <h1 data-th="จองคอร์ดแบดมินตันล่วงหน้า หมดปัญหารอคิวหน้าสนาม" data-en="Reserve Your Badminton Court in Advance">จองคอร์ดแบดมินตันล่วงหน้า หมดปัญหารอคิวหน้าสนาม</h1>
+            <p data-th="ตรวจสอบสถานะคอร์ดว่างแบบเรียลไทม์ คลิกเลือกสนามที่ต้องการ และยืนยันสิทธิ์การเข้าใช้งานได้ภายใน 30 วินาที" data-en="Check real-time court availability, pick your preferred court, and confirm your reservation in 30 seconds.">ตรวจสอบสถานะคอร์ดว่างแบบเรียลไทม์ คลิกเลือกสนามที่ต้องการ และยืนยันสิทธิ์การเข้าใช้งานได้ภายใน 30 วินาที</p>
+            <div class="hero-buttons">
+                <a href="#booking" class="btn-primary" data-th="เริ่มจองคอร์ดเลย" data-en="Reserve Now">เริ่มจองคอร์ดเลย</a>
+                <a href="#rules" class="btn-secondary" data-th="ดูระเบียบการใช้สนาม" data-en="Court Rules">ดูระเบียบการใช้สนาม</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="booking" class="section bg-alt">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-th="ผังสนามแบดมินตันและระบบจองออนไลน์" data-en="Badminton Court Map & Online Booking">ผังสนามแบดมินตันและระบบจองออนไลน์</h2>
+                <p data-th="คลิกเลือกคอร์ดสีเขียวที่ว่างอยู่ แล้วกรอกข้อมูลเพื่อยืนยันการจอง" data-en="Click on an available green court and fill in your details to confirm.">คลิกเลือกคอร์ดสีเขียวที่ว่างอยู่ แล้วกรอกข้อมูลเพื่อยืนยันการจอง</p>
+            </div>
+
+            <div class="booking-layout">
+
+                <div class="parking-map-box">
+                    <div class="map-top-bar">
+                        <div class="legend">
+                            <span><i class="dot available"></i> <span data-th="ว่าง" data-en="Available">ว่าง</span></span>
+                            <span><i class="dot selected"></i> <span data-th="กำลังเลือก" data-en="Selected">กำลังเลือก</span></span>
+                            <span><i class="dot occupied"></i> <span data-th="จองแล้ว" data-en="Booked">จองแล้ว</span></span>
+                        </div>
+                        <div id="availableCounter" class="counter-badge"></div>
+                    </div>
+
+                    <div id="parkingGrid" class="slots-grid">
+
+                    </div>
+                </div>
+
+        
+                <div class="booking-form-box">
+                    <h3 data-th="แบบฟอร์มยืนยันการจอง" data-en="Reservation Details">แบบฟอร์มยืนยันการจอง</h3>
+                    <form id="reservationForm">
+                        <div class="form-group">
+                            <label data-th="คอร์ดที่เลือก" data-en="Selected Court">คอร์ดที่เลือก</label>
+                            <input type="text" id="selectedSlotInput" readonly placeholder="-- กรุณาคลิกเลือกคอร์ด --" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="userName" data-th="ชื่อ-นามสกุล / รหัสนักศึกษา" data-en="Full Name / Student ID">ชื่อ-นามสกุล / รหัสนักศึกษา</label>
+                            <input type="text" id="userName" placeholder="เช่น 66010123 สมชาย ใจดี" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phoneNumber" data-th="เบอร์โทรศัพท์ติดต่อ (หรือจำนวนผู้เล่น)" data-en="Phone Number (or Number of Players)">เบอร์โทรศัพท์ติดต่อ (หรือจำนวนผู้เล่น)</label>
+                            <input type="text" id="phoneNumber" placeholder="เช่น 081-234-5678 (4 คน)" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="timeSlot" data-th="รอบเวลาเข้าใช้งาน" data-en="Time Slot">รอบเวลาเข้าใช้งาน</label>
+                            <select id="timeSlot" required>
+                                <option value="16:00 - 17:00">16:00 - 17:00 (รอบเย็น 1 / Evening 1)</option>
+                                <option value="17:00 - 18:00">17:00 - 18:00 (รอบเย็น 2 / Evening 2)</option>
+                                <option value="18:00 - 19:00">18:00 - 19:00 (รอบค่ำ 1 / Night 1)</option>
+                                <option value="19:00 - 20:00">19:00 - 20:00 (รอบค่ำ 2 / Night 2)</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn-primary full-width" data-th="ยืนยันการจองคอร์ด" data-en="Confirm Reservation">ยืนยันการจองคอร์ด</button>
+                    </form>
+
+           
+                    <div id="ticketResult" class="ticket hidden"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="rules" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-th="กฎระเบียบและข้อมูลการให้บริการ" data-en="Court Rules & Service Info">กฎระเบียบและข้อมูลการให้บริการ</h2>
+                <p data-th="เปิดให้บริการทุกวัน เวลา 16:00 - 21:00 น. (ฟรีสำหรับนักศึกษาและบุคลากร)" data-en="Open daily 16:00 - 21:00 (Free for students and staff)">เปิดให้บริการทุกวัน เวลา 16:00 - 21:00 น. (ฟรีสำหรับนักศึกษาและบุคลากร)</p>
+            </div>
+
+            <div class="rules-grid">
+                <div class="rule-item">
+                    <h4 data-th="รายงานตัวภายใน 10 นาที" data-en="10-Minute Check-in Grace Period">รายงานตัวภายใน 10 นาที</h4>
+                    <p data-th="ระบบจะสงวนสิทธิ์คอร์ดให้ท่านเป็นเวลา 10 นาทีนับจากเวลาที่จอง หากเกินกำหนดระบบจะคืนสิทธิ์ให้ผู้อื่นอัตโนมัติ" data-en="Your court is held for 10 minutes from the scheduled time. Late arrivals will automatically release the court.">ระบบจะสงวนสิทธิ์คอร์ดให้ท่านเป็นเวลา 10 นาทีนับจากเวลาที่จอง หากเกินกำหนดระบบจะคืนสิทธิ์ให้ผู้อื่นอัตโนมัติ</p>
+                </div>
+                <div class="rule-item">
+                    <h4 data-th="ต้องสวมรองเท้ากีฬาพื้นยาง" data-en="Non-Marking Sports Shoes Required">ต้องสวมรองเท้ากีฬาพื้นยาง</h4>
+                    <p data-th="ผู้เข้าใช้สนามต้องสวมรองเท้ากีฬาพื้นยาง (Non-marking) เท่านั้น เพื่อรักษาสภาพพื้นสนามยางสังเคราะห์" data-en="Players must wear non-marking indoor court shoes only to protect the synthetic court surface.">ผู้เข้าใช้สนามต้องสวมรองเท้ากีฬาพื้นยาง (Non-marking) เท่านั้น เพื่อรักษาสภาพพื้นสนามยางสังเคราะห์</p>
+                </div>
+                <div class="rule-item">
+                    <h4 data-th="ติดต่อเจ้าหน้าที่ห้องกีฬา" data-en="Sports Complex Desk">ติดต่อเจ้าหน้าที่ห้องกีฬา</h4>
+                    <p data-th="หากต้องการยืมตาข่าย ไม้แบดมินตัน หรือพบปัญหาการใช้งาน ติดต่อเคาน์เตอร์โรงยิม โทร. 02-000-4242" data-en="For net/racket rentals or court issues, contact the Gymnasium Desk at 02-000-4242.">หากต้องการยืมตาข่าย ไม้แบดมินตัน หรือพบปัญหาการใช้งาน ติดต่อเคาน์เตอร์โรงยิม โทร. 02-000-4242</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <footer class="footer">
+        <div class="container">
+            <p data-th="© 2026 UniCourt - โปรเจกต์ระบบจองคอร์ดแบดมินตันในมหาวิทยาลัย | Discovery Piscine Rush (42 Bangkok)" data-en="© 2026 UniCourt - University Badminton Court Reservation System | Discovery Piscine Rush (42 Bangkok)">© 2026 UniCourt - โปรเจกต์ระบบจองคอร์ดแบดมินตันในมหาวิทยาลัย | Discovery Piscine Rush (42 Bangkok)</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
